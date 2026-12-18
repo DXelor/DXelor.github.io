@@ -9,4 +9,3 @@ d.addEventListener("DOMContentLoaded", (e)=>{
     lightbox();
     eventos();
 })
-
