@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -24,8 +24,8 @@
     <meta property="og:type" content="portfolio" />
     <meta property="og:url" content="#" />
     <meta property="og:image" content="./img/proyectos/blogs/Dx.jpg" />
-    <meta property="og:description" content="Portafolio DXel0r" />
-    <meta property="og:site_name" content="Portafolio DXel0r" />
+    <meta property="og:description" content="Portafolio Daniel" />
+    <meta property="og:site_name" content="Portafolio Daniel" />
     <!-- <meta property="fb:admins" content="ID de Facebook" /> -->
 </head>
 
@@ -64,51 +64,120 @@
                         <h3 class="n-service"><span class="number">3</span>Backend</h3>
                         <p>Creacion de backend y servicios, uso de tecnologias como: NodeJS, Express, Angular y consumo de api-rest.</p>
                     </div>
+                    <div class="service">
+                        <h3 class="n-service"><span class="number">4</span>Desarrollo de aplicaciones móviles</h3>
+                        <p>Creación de aplicaciones móviles multiplataforma con Dart/Flutter y una arquitectura Clean + BaaS.</p>
+                    </div>
+                    <div class="service">
+                        <h3 class="n-service"><span class="number">5</span>Servicios de redes y sistemas</h3>
+                        <p>Diseño y simulación de redes (Cisco Packet Tracer); administración y soporte de sistemas Windows, Android y Linux (incluyendo Windows Admin Center, PowerShell, inscripción MDM de Android y herramientas CLI de Linux).</p>
+                    </div>
                 </div>
             </div>
         </section>
         <section class="gallerys" id="portafolio">
             <div class="container">
                 <h2 class="subtitle">Galeria</h2>
-                <div class="container-gallery">
+                <div class="container-gallery" id="gallery-list">
                     <img class="hide" src="./img/proyectos/blogs/Dx.jpg" alt="Proyecto 0">
-                    <img class="img-gallery" src="./img/proyectos/blogs/MegaMetal.jpg" alt="Proyecto 1">
-                    <img class="img-gallery" src="./img/proyectos/blogs/Cocina.jpg" alt="Proyecto 2">
-                    <img class="img-gallery" src="./img/proyectos/blogs/Turismo.jpg" alt="Proyecto 3">
-                    <img class="img-gallery" src="./img/proyectos/fullstack/projectojs.jpg" alt="Proyecto 4">
-                    <img class="img-gallery" src="./img/proyectos/fullstack/projectojs2.jpg" alt="Proyecto 5">
-                    <img class="img-gallery" src="./img/proyectos/fullstack/projectojs3.jpg" alt="Proyecto 6">
+                    <button class="gallery-item" type="button" data-project="megametal" aria-label="Ver MegaMetal" aria-haspopup="dialog">
+                        <img class="img-gallery" src="./img/proyectos/blogs/MegaMetal.jpg" alt="MegaMetal">
+                    </button>
+                    <button class="gallery-item" type="button" data-project="cocina" aria-label="Ver Cocina" aria-haspopup="dialog">
+                        <img class="img-gallery" src="./img/proyectos/blogs/Cocina.jpg" alt="Cocina">
+                    </button>
+                    <button class="gallery-item" type="button" data-project="turismo" aria-label="Ver Turismo" aria-haspopup="dialog">
+                        <img class="img-gallery" src="./img/proyectos/blogs/Turismo.jpg" alt="Turismo">
+                    </button>
+                    <button class="gallery-item" type="button" data-project="proyectojs" aria-label="Ver las tres apariencias de ProyectoJS" aria-haspopup="dialog">
+                        <img class="img-gallery" src="./img/proyectos/fullstack/projectojs.jpg" alt="ProyectoJS">
+                    </button>
+                    <button class="gallery-item" type="button" data-project="boletasrifa" aria-label="Ver Boletas para rifas" aria-haspopup="dialog">
+                        <img class="img-gallery" src="./img/proyectos/fullstack/boletasRifa.png" alt="Boletas para rifas">
+                    </button>
+                    <button class="gallery-item" type="button" data-project="matrices" aria-label="Ver Calculadora de matrices" aria-haspopup="dialog">
+                        <img class="img-gallery" src="./img/proyectos/fullstack/calculadoraMatrices.png" alt="Calculadora de matrices">
+                    </button>
+                    <button class="gallery-item" type="button" data-project="arkanoid" aria-label="Ver Juego clon de Arkanoid" aria-haspopup="dialog">
+                        <img class="img-gallery" src="./img/proyectos/fullstack/juegoArkanoidClon.png" alt="Juego clon de Arkanoid">
+                    </button>
+                    <button class="gallery-item" type="button" data-project="disruptivas" aria-label="Ver Tecnologías disruptivas" aria-haspopup="dialog">
+                        <img class="img-gallery" src="./img/proyectos/fullstack/proyectoTDisruptvs.png" alt="Tecnologías disruptivas">
+                    </button>
                 </div>
+                <button class="gallery-toggle" type="button" aria-expanded="false" aria-controls="gallery-list" hidden>ver mas</button>
             </div>
         </section>
-        <section class="imagen-light">
-            <img src="img/x.svg" alt="" class="close">
-            <img src="./img/visualize.jpg" alt="" class="agregar-imagen">
-        </section>
+        <dialog class="imagen-light" aria-labelledby="project-title" aria-describedby="project-description">
+            <div class="project-content">
+                <button class="close" type="button" aria-label="Cerrar proyecto" autofocus><img src="img/x.svg" alt=""></button>
+                <h2 id="project-title"></h2>
+                <p id="project-description"></p>
+                <div class="project-images"></div>
+            </div>
+        </dialog>
         <section class="container" id="expertos">
             <h2 class="subtitle">Conocimiento de:</h2>
-            <section class="experts">
+            <section class="experts" id="knowledge-list">
                 <div class="cont-expert">
                     <a href="https://angular.io/">
-                        <img src="https://angular.io/assets/images/logos/angularjs/AngularJS-Shield.svg" height="150px" alt="Logo de Angular">
+                        <span class="expert-logo"><img src="./img/logos/angular.svg" width="150" height="150" alt="Logo de Angular"></span>
                         <h3 class="n-expert">Angular</h3>
                     </a>
                 </div>
                 <div class="cont-expert">
                     <a href="https://www.w3schools.com/">
-                        <img src="http://www.w3.org/html/logo/badge/html5-badge-h-css3-semantics.png" alt="Logo HTML5 y css">
-                        <h3 class="n-expert">
-                            Html, Css3, Js, Json</h3>
+                        <span class="expert-logo expert-logo-pair">
+                            <img src="./img/logos/html5.svg" width="80" height="115" alt="Logo de HTML5">
+                            <img src="./img/logos/css3.svg" width="80" height="115" alt="Logo de CSS3">
+                        </span>
+                        <h3 class="n-expert">HTML5, CSS3</h3>
+                    </a>
+                </div>
+                <div class="cont-expert">
+                    <a href="https://developer.mozilla.org/es/docs/Web/JavaScript">
+                        <span class="expert-logo"><img src="./img/logos/javascript.svg" width="150" height="150" alt="Logo de JavaScript"></span>
+                        <h3 class="n-expert">JavaScript</h3>
+                    </a>
+                </div>
+                <div class="cont-expert">
+                    <a href="https://www.json.org/json-es.html">
+                        <span class="expert-logo"><img src="./img/logos/json.gif" width="150" height="150" alt="Logo de JSON"></span>
+                        <h3 class="n-expert">JSON</h3>
                     </a>
                 </div>
                 <div class="cont-expert">
                     <a href="https://nodejs.org/es/docs/">
-                        <img src="https://nodejs.org/static/images/logos/nodejs-new-black.svg" alt="logo NodeJS">
-                        <h3 class="n-expert">
-                            NodeJS, MySql, PHP</h3>
+                        <span class="expert-logo"><img class="expert-logo-wide" src="./img/logos/nodejs.svg" width="180" height="150" alt="Logo de Node.js"></span>
+                        <h3 class="n-expert">Node.js</h3>
+                    </a>
+                </div>
+                <div class="cont-expert">
+                    <a href="https://www.mysql.com/">
+                        <span class="expert-logo"><img class="expert-logo-wide" src="./img/logos/mysql.png" width="180" height="150" alt="Logo de MySQL"></span>
+                        <h3 class="n-expert">MySQL</h3>
+                    </a>
+                </div>
+                <div class="cont-expert">
+                    <a href="https://www.php.net/">
+                        <span class="expert-logo"><img class="expert-logo-wide" src="./img/logos/php.svg" width="180" height="150" alt="Logo de PHP"></span>
+                        <h3 class="n-expert">PHP</h3>
+                    </a>
+                </div>
+                <div class="cont-expert">
+                    <a href="https://github.com/">
+                        <span class="expert-logo"><img src="./img/logos/github.svg" width="150" height="150" alt="Logo de GitHub"></span>
+                        <h3 class="n-expert">GitHub</h3>
+                    </a>
+                </div>
+                <div class="cont-expert">
+                    <a href="https://www.tug.org/">
+                        <span class="expert-logo"><img class="expert-logo-wide expert-logo-tex" src="./img/logos/tex.svg" width="180" height="150" alt="Logo de TeX"></span>
+                        <h3 class="n-expert">TeX</h3>
                     </a>
                 </div>
             </section>
+            <button class="experts-toggle" type="button" aria-expanded="false" aria-controls="knowledge-list" hidden>ver mas</button>
         </section>
     </main>
     <footer id="contacto">
@@ -128,12 +197,16 @@
                 <a href="https://www.twitter.com" class="social-media-icon">
                     <i class='bx bxl-twitter'></i>
                 </a>
+                <a href="https://wa.me/593997305777" class="social-media-icon" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp al +593997305777">
+                    <i class='bx bxl-whatsapp' aria-hidden="true"></i>
+                </a>
             </div>
         </div>
         <div class="line"></div>
     </footer>
     <!-- <script type="module" src="./js/mod.js"></script> -->
-    <script src="./js/lightbox.js"></script>
+    <script src="./js/experts.js" defer></script>
+    <script src="./js/gallery.js" defer></script>
     <script type="module" src="./js/main.js"></script>
 </body>
 
