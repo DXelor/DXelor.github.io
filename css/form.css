@@ -85,6 +85,26 @@ header{
     display: none;
 }
 
+.contact-form [type="hidden"],
+.contact-form [hidden] {
+    display: none;
+}
+
+.contact-form input[type="submit"]:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+.contact-form-loader img {
+    display: block;
+    margin: auto;
+    width: 48px;
+}
+
+.contact-form-response[data-state="error"] {
+    color: #8b2500;
+}
+
 /*animaciones*/
 
 @keyframes show-message{
