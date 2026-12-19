@@ -1,18 +1,21 @@
 
 body{
-    background: linear-gradient(90deg, #b5cab8 0%, #bfd1f0 100%);
+    background: linear-gradient(90deg, rgba(11, 12, 16, 0.94) 0%, rgba(42, 8, 69, 0.88) 100%), url(../img/textura3.jpg);
+    color: #D1D5DB;
+    color-scheme: dark;
 }
 
 header{
     display: grid;
     text-align: center;
     font-size: 2rem;
-    color: rgb(52, 105, 88);
+    color: #FCEE0A;
+    text-shadow: 2px 2px 0 #FF0055, -2px -2px 0 #00F0FF;
 }
 
 .contact-form{
-    --form-ok-color: rgb(105, 211, 105);
-    --form-error-color: rgb(223, 82, 0);
+    --form-ok-color: #00F0FF;
+    --form-error-color: #FF0055;
     margin-left: auto;
     margin-right: auto;
     width: 80%;
@@ -34,30 +37,37 @@ header{
     font-size: 1.5rem;
     font-weight: bold;
     text-align: center;
-    color: rgb(52, 105, 88);
+    color: #00F0FF;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
     margin-top: -1rem;
 }
 .contact-form input{
-    background-color: rgb(154, 182, 172);
+    background-color: #12121A;
+    color: #D1D5DB;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.12);
 }
 
 .contact-form-input, .contact-form textarea{
     font-size: 1rem;
     font-family: sans-serif;
-    background-color: rgb(154, 182, 172);
+    background-color: #12121A;
+    color: #D1D5DB;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.12);
 }
 
 .contact-form input[type="submit"]{
     text-align: center;
-    background-color: rgb(78, 126, 78);
+    background-color: #FCEE0A;
+    border-color: #FCEE0A;
+    box-shadow: 0 0 16px rgba(252, 238, 10, 0.3);
     width: 15rem;
     cursor: pointer;
     font-weight: bold;
-    color: rgb(233, 245, 233);
+    color: #050507;
 }
 
 .contact-form *::placeholder{
-    color: black;
+    color: #D1D5DB;
 }
 
 .contact-form [required]:valid{
@@ -65,14 +75,36 @@ header{
 }
 
 .contact-form [required]:invalid{
-    border: thin solid var(--form-error-color);
+    border: thin solid rgba(0, 240, 255, 0.55);
+}
+
+.contact-form [required]:user-invalid {
+    border-color: var(--form-error-color);
+}
+
+.contact-form [required]:focus {
+    border-color: #00F0FF;
+    outline: 1px solid #00F0FF;
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.3);
+}
+
+.contact-form input[type="submit"]:hover:not(:disabled) {
+    background-color: #FF0055;
+    border-color: #FF0055;
+    color: #050507;
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.5);
+}
+
+.contact-form input[type="submit"]:focus-visible {
+    outline: 2px solid #00F0FF;
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.4);
 }
 
 .contact-form-error{
     margin-top: -1rem;
     font-size: 80%;
-    background-color: var(--form-error-color);
-    color: white;
+    background-color: #2A0845;
+    color: #D1D5DB;
     transition: all 800ms ease;
 }
 
@@ -102,7 +134,8 @@ header{
 }
 
 .contact-form-response[data-state="error"] {
-    color: #8b2500;
+    color: #FF0055;
+    text-shadow: 0 0 8px rgba(255, 0, 85, 0.3);
 }
 
 /*animaciones*/
