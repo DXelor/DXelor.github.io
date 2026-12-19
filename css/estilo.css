@@ -368,8 +368,7 @@ main,
     margin: 30px auto 0;
     padding: 12px 20px;
     text-align: center;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    text-decoration: none;
 }
 
 .experts-toggle:not([hidden]),
@@ -499,11 +498,11 @@ footer {
 
 .social-media-icon i{
     border-radius: 30px;
-    box-shadow: inset 0 0 2px #00F0FF, 0 0 3px #00F0FF;
+    box-shadow: inset 0 0 1px #00F0FF, 0 0 1px #00F0FF;
     font-size: 30px;
     line-height: 60px;
     text-align: center;
-    text-shadow: 3px 0 2px #00F0FF ;
+    text-shadow: 2px 0 2px #00F0FF ;
     width: 60px;
 }
 
