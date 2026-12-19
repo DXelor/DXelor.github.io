@@ -573,7 +573,7 @@ footer {
 
 @media screen and (max-width:500px) {
     .nav-menu {
-        width: min(360px, 90vw);
+        width: 100%;
     }
     .menu {
         right: 20px;
