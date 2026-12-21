@@ -28,18 +28,19 @@
 
     function resize() {
         // El tamaño depende de la ventana, no de la altura total del documento.
+        // Así, abrir "ver más" no aumenta el consumo de memoria del canvas.
         width = document.documentElement.clientWidth;
         height = window.innerHeight;
         canvas.style.width = `${width}px`;
         canvas.style.height = `${height}px`;
 
-        // Nitidez en pantallas.
+        // Nitidez en pantallas Retina; límite de 2 para controlar memoria y batería.
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(width * ratio);
         canvas.height = Math.round(height * ratio);
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-        //la mitad de partículas en ventanas < de 768
+        // Exactamente la mitad de partículas en ventanas de 768 px o menos.
         particles = Array.from({ length: mobile.matches ? 40 : 80 }, () => {
             const accent = Math.random();
             return {
@@ -54,7 +55,7 @@
         syncAnimation();
     }
 
-    // Agrupados los eventos resize en un único ajuste
+    // Agrupamos los eventos resize en un único ajuste por fotograma.
     function requestResize() {
         if (resizeFrame) return;
         resizeFrame = requestAnimationFrame(() => {
@@ -77,7 +78,7 @@
         if (!canAnimate()) return;
         frame = requestAnimationFrame(animate);
 
-        // máximo 30 FPS
+        // Máximo 30 FPS; velocidad independiente de la frecuencia de la pantalla.
         if (lastTime && time - lastTime < 1000 / 30) return;
         const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 1 / 30;
         lastTime = time;
@@ -98,7 +99,7 @@
             p.y = Math.max(0, Math.min(height, p.y));
         }
 
-        // Cada pareja se evalúa una sola vez.
+        // Cada pareja se evalúa una sola vez; las líneas se atenúan con la distancia.
         for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
             for (let j = i + 1; j < particles.length; j++) {
@@ -112,7 +113,7 @@
             }
         }
 
-        // Los puntos se pintan encima de las líneas.
+        // Los puntos se pintan encima de las líneas; el fondo permanece transparente.
         for (const p of particles) {
             ctx.fillStyle = p.color;
             ctx.beginPath();
